@@ -46,7 +46,7 @@ set(tests
   world_dom.cc
 )
 
-if (PYTHONINTERP_FOUND AND PY_PSUTIL)
+if (Python_EXECUTABLE AND PY_PSUTIL)
   set(tests ${tests} element_memory_leak.cc)
 endif()
 

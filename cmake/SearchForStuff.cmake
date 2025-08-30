@@ -96,7 +96,7 @@ set (IGN_TOOLS_VER 1)
 ################################################
 # Find the Python interpreter for running the
 # check_test_ran.py script
-find_package(PythonInterp 3 QUIET)
+find_package(Python 3 COMPONENTS Interpreter QUIET)
 
 ################################################
 # Find psutil python package for memory tests

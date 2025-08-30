@@ -208,10 +208,10 @@ macro (sdf_build_tests)
       TIMEOUT 240
       ENVIRONMENT "${_env_vars}")
 
-    if(PYTHONINTERP_FOUND)
+    if(Python_EXECUTABLE)
       # Check that the test produced a result and create a failure if it didn't.
       # Guards against crashed and timed out tests.
-      add_test(check_${BINARY_NAME} ${PYTHON_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_test_ran.py
+      add_test(check_${BINARY_NAME} ${Python_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_test_ran.py
                ${CMAKE_BINARY_DIR}/test_results/${BINARY_NAME}.xml)
     endif()
 
@@ -250,7 +250,7 @@ function(find_python_module module)
     # A module's location is usually a directory, but for
     # binary modules
     # it's a .so file.
-    execute_process(COMMAND "${PYTHON_EXECUTABLE}" "-c" "import re, ${module}; print(re.compile('/__init__.py.*').sub('',${module}.__file__))"
+    execute_process(COMMAND "${Python_EXECUTABLE}" "-c" "import re, ${module}; print(re.compile('/__init__.py.*').sub('',${module}.__file__))"
       RESULT_VARIABLE _${module}_status
       OUTPUT_VARIABLE _${module}_location
       ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
